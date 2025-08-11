@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Mockup - TACN App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .phone-mockup {
+            background: #fff;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 20px;
+            position: relative;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .phone-header {
+            height: 60px;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .phone-header::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            width: 15px;
+            height: 15px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+        }
+
+        .tab-bar {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-radius: 15px;
+            padding: 10px 5px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+        }
+
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .tab-item.active {
+            background: #E8F5E8;
+            color: #2E7D32;
+        }
+
+        .tab-icon {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .screen-content {
+            height: 500px;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        /* Home Screen Styles */
+        .welcome-text {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .btn-small {
+            background: #FFC107;
+            color: #2E7D32;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            background: #FFB300;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+
+        .video-carousel {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .video-card {
+            min-width: 200px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(45deg, #E8F5E8, #C8E6C9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #2E7D32;
+        }
+
+        .video-info {
+            padding: 10px;
+        }
+
+        .video-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .video-meta {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .activity-feed {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 35px;
+            height: 35px;
+            background: #E8F5E8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1rem;
+            color: #2E7D32;
+        }
+
+        .activity-text {
+            flex: 1;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Content Screen Styles */
+        .submit-btn {
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #45a049;
+        }
+
+        .content-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .content-item {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .content-thumbnail {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(45deg, #E8F5E8, #C8E6C9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2E7D32;
+            font-size: 1.2rem;
+        }
+
+        .content-info {
+            flex: 1;
+        }
+
+        .content-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .content-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-approved {
+            background: #E8F5E8;
+            color: #2E7D32;
+        }
+
+        .status-pending {
+            background: #FFF3E0;
+            color: #F57C00;
+        }
+
+        .status-rejected {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .content-stats {
+            margin-top: 10px;
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Wallet Screen Styles */
+        .balance-card {
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .balance-amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .balance-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .withdraw-btn {
+            width: 100%;
+            background: #FFC107;
+            color: #2E7D32;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: conic-gradient(#4CAF50 0deg 234deg, #FFC107 234deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .pie-chart::before {
+            content: 'Sumber Pendapatan';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .transaction-history {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-desc {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .transaction-date {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+        }
+
+        .amount-positive {
+            color: #4CAF50;
+        }
+
+        .amount-negative {
+            color: #f44336;
+        }
+
+        /* Profile Screen Styles */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .menu-list {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background: #f8f8f8;
+        }
+
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            color: #2E7D32;
+            font-size: 1.1rem;
+        }
+
+        .menu-text {
+            flex: 1;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .menu-arrow {
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .mockup-title {
+            text-align: center;
+            color: #2E7D32;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mockup-title">UI Mockup - Aplikasi Tashwirul Afkar</h1>
+        
+        <div class="mockup-grid">
+            <!-- Home Screen -->
+            <div class="phone-mockup">
+                <div class="phone-header">
+                    <span>Beranda</span>
+                </div>
+                
+                <div class="screen-content">
+                    <div class="welcome-text">Selamat Pagi, Ahmad Hidayat!</div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <h3>Rp 123.456</h3>
+                            <p>Saldo Anda</p>
+                            <button class="btn-small">Tarik Dana</button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #4CAF50, #66BB6A);">
+                            <h3>1.500</h3>
+                            <p>Poin Komunitas Bulan Ini</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #FF9800, #FFB74D);">
+                            <h3>Rp 85.000</h3>
+                            <p>Pendapatan Konten Bulan Ini</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title">Rekomendasi Wajib Tonton</div>
+                    <div class="video-carousel">
+                        <div class="video-card">
+                            <div class="video-thumbnail">🎥</div>
+                            <div class="video-info">
+                                <div class="video-title">Fiqih Ternak Lele Modern</div>
+                                <div class="video-meta">Baru • 10 menit</div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-card">
+                            <div class="video-thumbnail">📚</div>
+                            <div class="video-info">
+                                <div class="video-title">Sejarah Walisongo</div>
+                                <div class="video-meta">Populer • 15 menit</div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-card">
+                            <div class="video-thumbnail">🕌</div>
+                            <div class="video-info">
+                                <div class="video-title">Kajian Gus Baha Terbaru</div>
+                                <div class="video-meta">Trending • 45 menit</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title">Aktivitas Terbaru</div>
+                    <div class="activity-feed">
+                        <div class="activity-item">
+                            <div class="activity-icon">+</div>
+                            <div class="activity-text">Anda mendapat 15 Poin dari menonton video 'Fiqih Ternak Lele'</div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">👁️</div>
+                            <div class="activity-text">Video 'Sejarah Walisongo' Anda telah ditonton 1000 kali</div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">💰</div>
+                            <div class="activity-text">Pendapatan baru: Rp 25.000 dari bagi hasil komunitas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-bar">
+                    <div class="tab-item active">
+                        <span class="tab-icon">🏠</span>
+                        Beranda
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">📹</span>
+                        Konten
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">💰</span>
+                        Dompet
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">👤</span>
+                        Profil
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Screen -->
+            <div class="phone-mockup">
+                <div class="phone-header">
+                    <span>Konten Saya</span>
+                </div>
+                
+                <div class="screen-content">
+                    <button class="submit-btn">+ Submit Video Baru</button>
+                    
+                    <div class="content-list">
+                        <div class="content-item">
+                            <div class="content-header">
+                                <div class="content-thumbnail">🎥</div>
+                                <div class="content-info">
+                                    <div class="content-title">Fiqih Ternak Lele Modern</div>
+                                    <span class="content-status status-approved">Diterima & Tayang</span>
+                                </div>
+                            </div>
+                            <div class="content-stats">
+                                <div class="stat">
+                                    <span>👁️</span>
+                                    <span>5.201 Views</span>
+                                </div>
+                                <div class="stat">
+                                    <span>🕒</span>
+                                    <span>450 Jam Tonton</span>
+                                </div>
+                                <div class="stat">
+                                    <span>💰</span>
+                                    <span>Est. Rp 55.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item">
+                            <div class="content-header">
+                                <div class="content-thumbnail">📚</div>
+                                <div class="content-info">
+                                    <div class="content-title">Sejarah Walisongo Bagian 2</div>
+                                    <span class="content-status status-pending">Dalam Tinjauan</span>
+                                </div>
+                            </div>
+                            <div class="content-stats">
+                                <div class="stat">
+                                    <span>📅</span>
+                                    <span>Disubmit 2 hari lalu</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item">
+                            <div class="content-header">
+                                <div class="content-thumbnail">🕌</div>
+                                <div class="content-info">
+                                    <div class="content-title">Kajian Kitab Kuning</div>
+                                    <span class="content-status status-rejected">Ditolak - Lihat Catatan</span>
+                                </div>
+                            </div>
+                            <div class="content-stats">
+                                <div class="stat">
+                                    <span>⚠️</span>
+                                    <span>Kualitas audio kurang jernih</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item">
+                            <div class="content-header">
+                                <div class="content-thumbnail">🌱</div>
+                                <div class="content-info">
+                                    <div class="content-title">Tips Berkebun Organik</div>
+                                    <span class="content-status status-approved">Diterima & Tayang</span>
+                                </div>
+                            </div>
+                            <div class="content-stats">
+                                <div class="stat">
+                                    <span>👁️</span>
+                                    <span>2.850 Views</span>
+                                </div>
+                                <div class="stat">
+                                    <span>🕒</span>
+                                    <span>320 Jam Tonton</span>
+                                </div>
+                                <div class="stat">
+                                    <span>💰</span>
+                                    <span>Est. Rp 38.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-bar">
+                    <div class="tab-item">
+                        <span class="tab-icon">🏠</span>
+                        Beranda
+                    </div>
+                    <div class="tab-item active">
+                        <span class="tab-icon">📹</span>
+                        Konten
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">💰</span>
+                        Dompet
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">👤</span>
+                        Profil
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallet Screen -->
+            <div class="phone-mockup">
+                <div class="phone-header">
+                    <span>Dompet</span>
+                </div>
+                
+                <div class="screen-content">
+                    <div class="balance-card">
+                        <div class="balance-amount">Rp 123.456</div>
+                        <div class="balance-label">Saldo Siap Ditarik</div>
+                    </div>
+                    
+                    <button class="withdraw-btn">Tarik Dana ke Rekening (via NUCash)</button>
+                    
+                    <div class="section-title">Sumber Pendapatan Bulan Ini</div>
+                    <div class="pie-chart"></div>
+                    
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4CAF50;"></div>
+                            <span>65% Dari Konten Anda</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FFC107;"></div>
+                            <span>35% Apresiasi Komunitas</span>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title">Riwayat Transaksi</div>
+                    <div class="transaction-history">
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-desc">Apresiasi Komunitas</div>
+                                <div class="transaction-date">2 jam lalu</div>
+                            </div>
+                            <div class="transaction-amount amount-positive">+Rp 150</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-desc">Bagi Hasil Video 'Fiqih Ternak Lele'</div>
+                                <div class="transaction-date">1 hari lalu</div>
+                            </div>
+                            <div class="transaction-amount amount-positive">+Rp 25.000</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-desc">Penarikan Dana ke Rekening</div>
+                                <div class="transaction-date">3 hari lalu</div>
+                            </div>
+                            <div class="transaction-amount amount-negative">-Rp 500.000</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="transaction-desc">Bagi Hasil Video 'Sejarah Walisongo'</div>
+                                <div class="transaction-date">5 hari lalu</div>
+                            </div>
+                            <div class="transaction-amount amount-positive">+Rp 18.500</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-bar">
+                    <div class="tab-item">
+                        <span class="tab-icon">🏠</span>
+                        Beranda
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">📹</span>
+                        Konten
+                    </div>
+                    <div class="tab-item active">
+                        <span class="tab-icon">💰</span>
+                        Dompet
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">👤</span>
+                        Profil
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div class="phone-mockup">
+                <div class="phone-header">
+                    <span>Profil</span>
+                </div>
+                
+                <div class="screen-content">
+                    <div class="profile-header">
+                        <div class="profile-avatar">AH</div>
+                        <div class="profile-name">Ahmad Hidayat</div>
+                        <div class="profile-role">Kreator & Anggota Komunitas</div>
+                    </div>
+                    
+                    <div class="menu-list">
+                        <div class="menu-item">
+                            <div class="menu-icon">✏️</div>
+                            <div class="menu-text">Edit Profil</div>
+                            <div class="menu-arrow">›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-icon">🔔</div>
+                            <div class="menu-text">Pengaturan Notifikasi</div>
+                            <div class="menu-arrow">›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-icon">💬</div>
+                            <div class="menu-text">Hubungi Bantuan</div>
+                            <div class="menu-arrow">›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-icon">📋</div>
+                            <div class="menu-text">Pedoman Komunitas</div>
+                            <div class="menu-arrow">›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-icon">🔒</div>
+                            <div class="menu-text">Privasi & Keamanan</div>
+                            <div class="menu-arrow">›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-icon">ℹ️</div>
+                            <div class="menu-text">Tentang Tashwirul Afkar</div>
+                            <div class="menu-arrow">›</div>
+                        </div>
+                        
+                        <div class="menu-item" style="color: #f44336;">
+                            <div class="menu-icon" style="color: #f44336;">🚪</div>
+                            <div class="menu-text" style="color: #f44336;">Keluar</div>
+                            <div class="menu-arrow">›</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-bar">
+                    <div class="tab-item">
+                        <span class="tab-icon">🏠</span>
+                        Beranda
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">📹</span>
+                        Konten
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">💰</span>
+                        Dompet
+                    </div>
+                    <div class="tab-item active">
+                        <span class="tab-icon">👤</span>
+                        Profil
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

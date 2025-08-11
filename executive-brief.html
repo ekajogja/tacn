@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tashwirul Afkar Creator Network - Executive Brief</title>
+    <!-- Mermaid JS -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+    </script>
+
+    <style>
+        /* Diagram styling */
+        .mermaid-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Base styles from landing-page.html */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section Adaptation */
+        .hero {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Stats Section from mockup.html */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        /* Content Sections with card style */
+        .section {
+            margin: 40px 0;
+        }
+        
+        .section-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #2E7D32;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E8F5E8;
+        }
+        
+        .subsection {
+            margin: 25px 0;
+        }
+        
+        .subsection h3 {
+            color: #4CAF50;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        /* Footer from landing-page.html */
+        .footer {
+            background: #1B5E20;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Tashwirul Afkar Creator Network</h1>
+            <p>Ekosistem digital berbasis gotong royong yang menyatukan kreator konten dan pemirsa dalam platform terpadu</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>55%</h3>
+                <p>Pundi Kreator</p>
+            </div>
+            <div class="stat-card">
+                <h3>25%</h3>
+                <p>Pundi Komunitas</p>
+            </div>
+            <div class="stat-card">
+                <h3>20%</h3>
+                <p>Pundi Operasional</p>
+            </div>
+            <div class="stat-card">
+                <h3>90M+</h3>
+                <p>Target Komunitas</p>
+            </div>
+        </div>
+
+        <!-- Main Content Sections -->
+        <section class="section">
+            <div class="section-card">
+                <h2 class="section-title">Permasalahan</h2>
+                
+                <div class="subsection">
+                    <h3>Problem Kreator Individual</h3>
+                    <p>Kreator independen (terutama di segmen dakwah dan edukasi) menghadapi kesulitan dalam:</p>
+                    <ul>
+                        <li>Membangun audiens dari nol</li>
+                        <li>Memahami algoritma platform</li>
+                        <li>Mencapai tingkat monetisasi yang layak</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Problem Audiens</h3>
+                    <p>Masyarakat (khususnya warga <em>nahdliyyin</em>) membutuhkan sumber konten yang:</p>
+                    <ul>
+                        <li>Terpercaya dan berkualitas</li>
+                        <li>Memberikan manfaat nyata bagi kehidupan sehari-hari</li>
+                        <li>Terjamin sesuai akidah Aswaja An-Nahdliyyah</li>
+                        <li>Tersaring dari informasi tidak terverifikasi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-card">
+                <h2 class="section-title">Solusi Ekosistem Terpadu</h2>
+                
+                <div class="subsection">
+                    <h3>Kanal YouTube Bersama</h3>
+                    <p>Etalase utama untuk menjangkau audiens luas dengan subkanal berdasarkan topik dan preferensi</p>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Aplikasi Seluler TACN</h3>
+                    <p>Pusat aktivitas komunitas untuk:</p>
+                    <ul>
+                        <li>Submisi konten oleh kreator</li>
+                        <li>Pemantauan analitik</li>
+                        <li>Interaksi komunitas</li>
+                        <li>Distribusi bagi hasil</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    <!-- Additional sections for other content -->
+    <section class="section">
+        <div class="section-card">
+            <h2 class="section-title">Model Operasi & Alur Kerja</h2>
+            <ol>
+                <li>Kreator submit video melalui aplikasi</li>
+                <li>Tim kurator melakukan seleksi dan kurasi</li>
+                <li>Video yang diterima dipublikasi di kanal YouTube TACN</li>
+                <li>Revenue dari YouTube Adsense didistribusikan</li>
+                <li>Payout melalui gateway NUCash</li>
+            </ol>
+            
+            <div class="mermaid-container">
+                <div class="mermaid">
+                    graph TD
+                        A[Kreator] -->|1. Submit Video via Aplikasi| B(Tashfwirul Afkar Creator Network App)
+                        B -->|2. Proses Seleksi & Kurasi| C{Tim Kurator}
+                        C -- "Diterima → Publikasi" --> D[(Kanal YouTube\nTashfwirul Afkar Creator Network)]
+                        C -- "Ditolak → Feedback Konstruktif" --> A
+                        D -->|4. Menghasilkan Revenue| E["Pendapatan Adsense"]
+                        E -->|5. Distribusi via Rekening Induk| F{Sistem Bagi Hasil Tiga Pundi}
+                        F -->|Alokasi Dana| G[Pundi Kreator]
+                        F -->|Alokasi Dana| H[Pundi Apresiasi Komunitas]
+                        F -->|Alokasi Dana| I[Pundi Operasional]
+                        G -->|6. Payout ke Kreator| J(Gateway NUCash)
+                        H -->|6. Payout ke Anggota Aktif| J
+
+                        subgraph Anggota
+                            A
+                            K[Viewer/Subscriber]
+                        end
+
+                        D --> |Ditonton oleh| K
+                        K -->|Mendapat Poin Loyalitas| B
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-card">
+                <h2 class="section-title">Proposisi Nilai Unik</h2>
+                
+                <div class="subsection">
+                    <h3>Untuk Kreator Video</h3>
+                    <ul>
+                        <li>Fokus berkarya tanpa khawatir membangun audiens</li>
+                        <li>Akselerasi pertumbuhan kanal YouTube</li>
+                        <li>Pendapatan adil dan transparan</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Untuk Komunitas Audiens</h3>
+                    <ul>
+                        <li>Konten terkurasi bermanfaat</li>
+                        <li>Bagi hasil dari aktivitas loyalitas</li>
+                        <li>Menjadi bagian ekosistem pemberdayaan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Model Bisnis Section -->
+        <section class="section">
+            <div class="section-card">
+                <h2 class="section-title">Model Bisnis & Keuangan</h2>
+                
+                <div class="subsection">
+                    <h3>Skema 3 Pundi Adil</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                            <thead>
+                                <tr style="background: #E8F5E8;">
+                                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #2E7D32;">Pundi</th>
+                                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #2E7D32;">Persentase</th>
+                                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #2E7D32;">Distribusi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">Kreator</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">55%</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">Berdasarkan performa video (views, watch time)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">Apresiasi Komunitas</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">25%</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">Berdasarkan aktivitas loyalitas anggota</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">Operasional & Pengembangan</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">20%</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">Untuk keberlanjutan platform</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Sumber Pendapatan</h3>
+                    <ul>
+                        <li>Monetisasi YouTube AdSense</li>
+                        <li>Sponsorship dan kerjasama kelembagaan</li>
+                        <li>Hibah dan program insidental</li>
+                        <li>Transaksi melalui payment gateway NUCash</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Target Pasar Section -->
+        <section class="section">
+            <div class="section-card">
+                <h2 class="section-title">Target Pasar</h2>
+                
+                <div class="subsection">
+                    <h3>Komunitas Nahdliyyin</h3>
+                    <ul>
+                        <li>Lebih dari 90 juta jiwa di Indonesia dan diaspora global</li>
+                        <li>Pasar loyal dengan kebutuhan konten terpercaya</li>
+                        <li>Belum tergarap optimal dalam ekosistem digital terpadu</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keunggulan Section -->
+        <section class="section">
+            <div class="section-card">
+                <h2 class="section-title">Keunggulan Kompetitif</h2>
+                
+                <div class="subsection">
+                    <ul>
+                        <li>Model bagi hasil adil sesuai prinsip syariah</li>
+                        <li>Sistem kurasi konten ketat sesuai nilai Aswaja</li>
+                        <li>Integrasi payment gateway NUCash</li>
+                        <li>Fokus pada komunitas dengan identitas kuat</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Permintaan Section -->
+        <section class="section">
+            <div class="section-card">
+                <h2 class="section-title">Permintaan</h2>
+                
+                <div class="subsection">
+                    <p>Kami mencari kemitraan strategis dengan para pemangku kepentingan, investor, dan tokoh masyarakat untuk mendukung peluncuran dan pertumbuhan platform.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Tashwirul Afkar Creator Network. Berkarya Bersama, Berdaya Bersama.</p>
+        </div>
+    </footer>
+</body>
+</html>
